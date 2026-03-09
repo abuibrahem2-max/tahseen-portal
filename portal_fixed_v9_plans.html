@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>بوابة التحسين المدرسي V6 - أقسام قابلة للتعديل + ملفات HTML</title>
+<style>
+:root{
+  --bg:#f4f7fb; --card:#ffffff; --ink:#15304a; --muted:#6b7a8c; --brand:#0f766e;
+  --brand2:#0ea5a4; --gold:#c59d32; --line:#d9e2ec; --danger:#b42318; --ok:#067647;
+  --shadow:0 12px 30px rgba(15,34,58,.08); --radius:22px; --nav:#0f172a;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:"Tajawal","Segoe UI",Tahoma,sans-serif}
+a{text-decoration:none;color:inherit}
+body{min-height:100vh}
+.wrap{max-width:1520px;margin:auto;padding:18px}
+.hero{background:linear-gradient(135deg,#0f766e 0%,#164e63 45%,#0f172a 100%);color:#fff;border-radius:30px;padding:24px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;left:-50px;bottom:-50px;width:220px;height:220px;background:radial-gradient(circle,rgba(255,255,255,.14),transparent 70%)}
+.hero h1{margin:0 0 10px;font-size:36px}
+.hero p{margin:0;font-size:18px;line-height:1.95;color:#ebf7f6;max-width:1000px}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.badge{padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.18);font-size:14px}
+.grid{display:grid;gap:16px}
+.top{grid-template-columns:1.1fr .9fr;margin-top:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.card-head{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.card-head h2{margin:0;font-size:22px}
+.card-body{padding:18px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stat{background:#f8fbfd;border:1px solid var(--line);border-radius:16px;padding:14px}
+.stat .n{font-size:30px;font-weight:800;margin-top:8px}
+.stat .label{color:var(--muted)}
+.muted{color:var(--muted)}
+button,.btn,input,select,textarea{font:inherit}
+button,.btn{border:none;border-radius:14px;padding:11px 16px;cursor:pointer;background:var(--brand);color:#fff;font-weight:700}
+.btn.alt{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.gold{background:var(--gold)}
+.btn.ok{background:var(--ok)}
+.btn.danger{background:var(--danger)}
+.btn.small{padding:8px 12px;font-size:14px}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.tab{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.tab.active{background:var(--nav);color:#fff}
+.panel{display:none}
+.panel.active{display:block}
+.notice{padding:14px 16px;border:1px solid #bae6fd;background:#ecfeff;color:#0c4a6e;border-radius:16px;line-height:1.9}
+.notice.warn{background:#fff7ed;border-color:#fed7aa;color:#9a3412}
+.notice.ok{background:#ecfdf5;border-color:#bbf7d0;color:#166534}
+.notice.error{background:#fef2f2;border-color:#fecaca;color:#991b1b}
+.resource-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.resource{border:1px solid var(--line);border-radius:18px;padding:16px;background:#fff}
+.resource h3{margin:0 0 10px;font-size:22px}
+.resource .meta{display:flex;flex-wrap:wrap;gap:8px 12px;color:var(--muted);margin-bottom:12px}
+.viewer{margin-top:12px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#f8fafc}
+.viewer iframe{width:100%;height:76vh;border:none;display:block;background:#fff}
+.search-box{display:grid;grid-template-columns:1fr auto;gap:10px}
+input,select,textarea{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;outline:none}
+textarea{min-height:100px;resize:vertical}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.form-grid.three{grid-template-columns:repeat(3,1fr)}
+.full{grid-column:1/-1}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.list{display:grid;gap:12px}
+.item{border:1px solid var(--line);border-radius:16px;padding:14px;background:#fff}
+.item h4{margin:0 0 8px;font-size:20px}
+.item .meta{display:flex;flex-wrap:wrap;gap:8px 12px;color:var(--muted);margin-bottom:10px}
+.small{font-size:14px}
+.pill{display:inline-block;background:#eef6f6;color:#0f766e;border:1px solid #d9efef;padding:5px 10px;border-radius:999px;font-size:14px;font-weight:700}
+.footer{padding:20px 0 40px;text-align:center;color:var(--muted)}
+.hidden{display:none!important}
+.filehint{font-size:13px;color:#7c2d12;background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:8px 10px}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.kpi .box{padding:16px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(180deg,#fff,#f8fbfd)}
+.kpi .box h3{margin:0 0 10px;font-size:18px}
+.kpi .box p{margin:0;line-height:1.8}
+.html-layout{display:grid;grid-template-columns:1.05fr .95fr;gap:16px;margin-top:16px}
+.codebox{background:#0f172a;color:#e2e8f0;border-radius:16px;padding:14px;max-height:280px;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;line-height:1.7;white-space:pre-wrap;word-break:break-word}
+.section-mini .actions{margin-top:10px}
+.section-editor{border:1px dashed var(--line);border-radius:16px;padding:14px;background:#f8fbfd}
+.viewer-frame{height:68vh}
+.preview-modal{position:fixed;inset:0;background:rgba(15,23,42,.72);display:none;align-items:center;justify-content:center;padding:18px;z-index:9999}
+.preview-modal.show{display:flex}
+.preview-shell{width:min(96vw,1600px);height:min(94vh,1000px);background:#fff;border-radius:24px;box-shadow:0 20px 60px rgba(0,0,0,.25);display:flex;flex-direction:column;overflow:hidden}
+.preview-head{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:#f8fbfd}
+.preview-title{margin:0;font-size:22px}
+.preview-tools{display:flex;gap:10px;flex-wrap:wrap}
+.preview-body{flex:1;min-height:0;background:#eef3f8}
+.preview-body iframe{width:100%;height:100%;border:none;background:#fff;display:block}
+.preview-body pre{margin:0;height:100%;overflow:auto;background:#0f172a;color:#e2e8f0;padding:18px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;line-height:1.8;white-space:pre-wrap;word-break:break-word}
+body.modal-open{overflow:hidden}
+@media (max-width: 1000px){.html-layout{grid-template-columns:1fr}}
+
+.timeline{display:grid;gap:10px}
+.timeline .row{display:grid;grid-template-columns:160px 1fr;gap:12px;align-items:start;border:1px solid var(--line);border-radius:16px;padding:14px;background:#fff}
+.timeline .date{font-weight:800;color:var(--brand)}
+.quick-links{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.quick-link{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;text-align:center;font-weight:800}
+.quick-link span{display:block;font-size:13px;color:var(--muted);margin-top:6px}
+.toolbar{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.auth-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:var(--shadow);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.auth-card .title{font-weight:800}
+.role-badge{background:#ecfeff;border:1px solid #bae6fd;color:#155e75;padding:6px 10px;border-radius:999px;font-weight:700}
+.manage-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}
+.section-mini{border:1px solid var(--line);border-radius:16px;padding:12px;background:#fff}
+.empty{padding:18px;border:1px dashed var(--line);border-radius:16px;color:var(--muted);background:#fff}
+@media (max-width: 1100px){
+  .top,.resource-grid,.stats,.form-grid,.form-grid.three,.kpi,.quick-links,.manage-grid{grid-template-columns:1fr}
+  .hero h1{font-size:28px}
+  .viewer iframe{height:65vh}
+  .timeline .row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="toolbar">
+    <div class="auth-card">
+      <span class="title">حالة الاتصال:</span>
+      <span id="connState" class="role-badge">جاري تهيئة Firebase...</span>
+      <span id="authState" class="muted">غير مسجل الدخول</span>
+      <span id="userRole" class="role-badge hidden">-</span>
+      <button id="signOutBtn" class="btn danger small hidden">تسجيل الخروج</button>
+    </div>
+    <div class="auth-card">
+      <strong>المشروع:</strong>
+      <span class="muted">tahseen-a6394</span>
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="badges">
+      <span class="badge">مربوطة بفايربيس</span>
+      <span class="badge">تسجيل دخول وصلاحيات</span>
+      <span class="badge">رفع ملفات HTML وحفظها داخل Firestore</span>
+    </div>
+    <h1>بوابة التحسين المدرسي</h1>
+    <p>
+      نسخة مطورة من البوابة تعمل مع Firebase لتسجيل الدخول، تحميل الأقسام من Firestore،
+      وحفظ تقارير المعلمين وملفاتهم في السحابة مع تقييد الرفع بحسب الدور.
+    </p>
+    <div class="notice" style="margin-top:14px;background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.2);color:#fff">
+      <strong>كيف تعمل هذه النسخة؟</strong> الأقسام تحفظ في <strong>Firestore / sections</strong>،
+      وملفات PDF والصور والملفات العامة ترفع إلى <strong>Google Drive</strong> عبر Apps Script،
+      أما ملفات <strong>HTML</strong> فتحفظ داخل <strong>Firestore / html_pages</strong> لكي تظهر داخل البوابة مباشرة.
+    </div>
+  </section>
+
+  <section class="grid top">
+    <div class="card">
+      <div class="card-head"><h2>المؤشرات السريعة</h2></div>
+      <div class="card-body">
+        <div class="stats">
+          <div class="stat"><div class="label">عدد الملفات الأساسية</div><div class="n" id="statFiles">0</div></div>
+          <div class="stat"><div class="label">الأقسام من Firestore</div><div class="n" id="sectionCount">0</div></div>
+          <div class="stat"><div class="label">تقارير المعلمين</div><div class="n" id="reportCount">0</div></div>
+          <div class="stat"><div class="label">المستخدم الحالي</div><div class="n" id="miniRole">-</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2>معلومات المدرسة</h2></div>
+      <div class="card-body">
+        <div class="notice ok">
+          <strong>مجمع الراشدون:</strong> ابتدائي + متوسط. هذه النسخة مهيأة لتكون أساس المشروع السحابي الكامل.
+        </div>
+        <div class="notice" style="margin-top:10px">
+          تم تضمين إعدادات Firebase الخاصة بك داخل الملف. أنشئ المستخدمين والأقسام في Firebase Console ثم افتح البوابة وسجّل الدخول.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="dashboard" onclick="goTab('dashboard')">لوحة القيادة</button>
+    <button class="tab" data-tab="plans" onclick="goTab('plans')">ملفات الخطط</button>
+    <button class="tab" data-tab="teachers" onclick="goTab('teachers')">تقارير المعلمين</button>
+    <button class="tab" data-tab="htmlfiles" onclick="goTab('htmlfiles')">ملفات HTML</button>
+    <button class="tab" data-tab="sections" onclick="goTab('sections')">الأقسام</button>
+    <button class="tab" data-tab="search" onclick="goTab('search')">البحث</button>
+    <button class="tab" data-tab="about" onclick="goTab('about')">نبذة وتشغيل</button>
+  </div>
+
+  <section id="dashboard" class="panel active">
+    <div class="grid top">
+      <div class="card">
+        <div class="card-head"><h2>الأقسام السريعة</h2></div>
+        <div class="card-body"><div class="quick-links" id="quickLinks"></div></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>أبرز مجالات التحسين</h2></div>
+        <div class="card-body">
+          <div class="kpi">
+            <div class="box"><h3>تخطيط التدريس</h3><p>رفع جودة التخطيط وربطه بمهارات نافس ومهارات التفكير العليا.</p></div>
+            <div class="box"><h3>التدريس الفعّال</h3><p>التنويع في الاستراتيجيات والمثيرات وغلق الدرس ورفع دافعية المتعلمين.</p></div>
+            <div class="box"><h3>التقويم والتغذية الراجعة</h3><p>استخدام أدوات تقويم متنوعة وتقديم تغذية راجعة فاعلة.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <div class="card-head"><h2>ملخص الملفات المعتمدة في البوابة</h2></div>
+      <div class="card-body"><div id="homeSections" class="resource-grid"></div></div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <div class="card-head"><h2>مسار العمل المقترح</h2></div>
+      <div class="card-body">
+        <div class="timeline">
+          <div class="row"><div class="date">١</div><div>استعراض ملفات <strong>بناء خطة التحسين</strong> وتحديد المجالات ذات الأولوية.</div></div>
+          <div class="row"><div class="date">٢</div><div>متابعة ملفات <strong>تنفيذ خطة التحسين</strong> وربط كل إجراء بشاهد أو تقرير معلم.</div></div>
+          <div class="row"><div class="date">٣</div><div>جمع تقارير المعلمين في الأقسام التخصصية داخل Firestore.</div></div>
+          <div class="row"><div class="date">٤</div><div>منح المقيم الخارجي صلاحية عرض فقط بدون تعديل أو حذف.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="plans" class="panel">
+    <div id="plansGate" class="notice warn">سجّل الدخول بحساب admin أو teacher لرفع ملفات الخطط. يمكن لبقية المستخدمين استعراض الملفات فقط.</div>
+    <div class="grid top" style="margin-top:16px">
+      <div class="card" id="plansUploadCard">
+        <div class="card-head"><h2>إضافة ملف خطة من الموقع</h2></div>
+        <div class="card-body">
+          <div class="notice ok">ارفع ملفات الخطط مباشرة من الموقع، وسيتم حفظها في Google Drive ثم تسجيلها داخل البوابة.</div>
+          <div class="form-grid" style="margin-top:12px">
+            <div><label>عنوان الملف</label><input id="plan_title" placeholder="مثال: خطة التحسين للمعلمين"></div>
+            <div>
+              <label>نوع الخطة</label>
+              <select id="plan_type">
+                <option value="بناء خطة التحسين">بناء خطة التحسين</option>
+                <option value="تنفيذ خطة التحسين">تنفيذ خطة التحسين</option>
+                <option value="الخطة التشغيلية">الخطة التشغيلية</option>
+                <option value="خطة التحسين">خطة التحسين</option>
+                <option value="التقويم الخارجي">التقويم الخارجي</option>
+              </select>
+            </div>
+            <div class="full"><label>رفع الملف</label><input id="plan_file" type="file" accept="application/pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.html,.htm,image/*"></div>
+            <div class="full"><label>ملاحظات</label><textarea id="plan_notes" placeholder="وصف مختصر للملف أو ملاحظات إضافية"></textarea></div>
+          </div>
+          <div class="actions" style="margin-top:12px">
+            <button id="savePlanBtn">رفع ملف الخطة</button>
+            <button class="btn alt" onclick="clearPlanForm()">تفريغ النموذج</button>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>ملفات الخطط المرفوعة</h2></div>
+        <div class="card-body"><div id="plansList" class="list"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="teachers" class="panel">
+    <div id="teacherGate" class="notice warn">سجّل الدخول أولًا لرفع التقارير. المشاهد الخارجي يمكنه العرض فقط.</div>
+    <div class="grid top" style="margin-top:16px">
+      <div class="card" id="teacherFormCard">
+        <div class="card-head"><h2>إضافة تقرير معلم</h2></div>
+        <div class="card-body">
+          <div class="form-grid">
+            <div><label>اسم المعلم</label><input id="t_teacher" placeholder="مثال: أحمد سالم الشهري"></div>
+            <div><label>عنوان التقرير</label><input id="t_title" placeholder="مثال: التنويع في استراتيجيات التدريس الحديثة"></div>
+            <div>
+              <label>القسم</label>
+              <select id="t_section"></select>
+              <div class="small muted" style="margin-top:6px">إذا لم يظهر لك القسم المطلوب، اكتبه في الحقل المجاور وسيُستخدم مباشرة.</div>
+            </div>
+            <div>
+              <label>أو اكتب قسمًا جديدًا</label>
+              <input id="t_section_custom" placeholder="مثال: التقويم المتنوع">
+            </div>
+            <div>
+              <label>التصنيف</label>
+              <input id="t_cat" placeholder="مثال: التغذية الراجعة">
+            </div>
+            <div class="full"><label>رابط خارجي اختياري</label><input id="t_link" placeholder="ألصق الرابط هنا إن وجد"></div>
+            <div class="full">
+              <label>رفع ملف اختياري (PDF / صورة / HTML)</label>
+              <input id="t_file" type="file" accept="application/pdf,image/*,.html,.htm,text/html">
+              <div class="filehint">لملفات HTML استخدم تبويب "ملفات HTML" ليتم حفظ الصفحة داخل الموقع مباشرة.</div>
+            </div>
+            <div class="full"><label>ملاحظات مختصرة</label><textarea id="t_notes" placeholder="وصف مختصر للتقرير أو الشاهد"></textarea></div>
+          </div>
+          <div class="actions">
+            <button id="saveReportBtn">حفظ التقرير</button>
+            <button class="btn alt" onclick="clearTeacherForm()">تفريغ النموذج</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>إحصاءات تقارير المعلمين</h2></div>
+        <div class="card-body">
+          <div class="stats">
+            <div class="stat"><div class="label">كل التقارير</div><div class="n" id="k_all">0</div></div>
+            <div class="stat"><div class="label">تقارير فيها ملفات</div><div class="n" id="k_files">0</div></div>
+            <div class="stat"><div class="label">تقارير فيها روابط</div><div class="n" id="k_links">0</div></div>
+            <div class="stat"><div class="label">المسموح له بالرفع</div><div class="n" id="uploaderState">لا</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <div class="card-head"><h2>التقارير المسجلة</h2></div>
+      <div class="card-body"><div id="teacherList" class="list"></div></div>
+    </div>
+  </section>
+
+  <section id="htmlfiles" class="panel">
+    <div id="htmlGate" class="notice warn">سجّل الدخول بحساب admin أو teacher لرفع ملفات HTML وحفظها داخل البوابة.</div>
+    <div class="html-layout">
+      <div class="card" id="htmlUploadCard">
+        <div class="card-head"><h2>رفع ملف HTML من الجهاز</h2></div>
+        <div class="card-body">
+          <div class="notice ok">هذه الوظيفة تحفظ كود الصفحة داخل <strong>Firestore</strong> ثم تعرضه داخل الموقع. مناسبة لملفات HTML المدرسية الصغيرة والمتوسطة.</div>
+          <div class="form-grid" style="margin-top:12px">
+            <div><label>عنوان الصفحة</label><input id="h_title" placeholder="مثال: خطة التحسين للمعلمين"></div>
+            <div><label>القسم</label><select id="h_section"></select><div class="small muted" style="margin-top:6px">إذا لم تجد القسم أو بدا لك أنه لا يتغير، فهذا يعني أن الأقسام الموجودة في Firestore قليلة. يمكنك كتابة قسم جديد بالأسفل.</div></div>
+            <div><label>أو اكتب قسمًا جديدًا</label><input id="h_section_custom" placeholder="مثال: ملف HTML خاص بخطة التحسين"></div>
+            <div class="full"><label>ملف HTML من جهازك</label><input id="h_file" type="file" accept=".html,.htm,text/html"></div>
+            <div class="full"><label>ملاحظات</label><textarea id="h_notes" placeholder="وصف مختصر أو ملاحظة"></textarea></div>
+          </div>
+          <div class="actions" style="margin-top:12px">
+            <button id="saveHtmlBtn">رفع ملف HTML وحفظه</button>
+            <button class="btn alt" onclick="clearHtmlForm()">تفريغ النموذج</button>
+          </div>
+          <div class="filehint" style="margin-top:12px">الحد المقترح لحجم الملف: أقل من 800 كيلوبايت تقريبًا حتى يُحفظ داخل Firestore بشكل آمن.</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>ملفات HTML المحفوظة</h2></div>
+        <div class="card-body"><div id="htmlList" class="list"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sections" class="panel">
+    <div class="manage-grid">
+      <div class="card">
+        <div class="card-head"><h2>الأقسام القادمة من Firestore</h2></div>
+        <div class="card-body"><div id="sectionsList" class="list"></div></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>إضافة أو تعديل قسم</h2></div>
+        <div class="card-body">
+          <div id="sectionAddGate" class="notice warn">هذه الوظيفة متاحة للمدير فقط.</div>
+          <div class="section-editor" style="margin-top:12px">
+            <div class="form-grid">
+              <div class="full"><label>القسم الجاري تعديله</label><select id="edit_section_select"><option value="">قسم جديد</option></select></div>
+              <div class="full"><label>اسم القسم</label><input id="s_title" placeholder="مثال: التنويع في استراتيجيات التدريس"></div>
+              <div class="full"><label>الوصف</label><textarea id="s_desc" placeholder="وصف مختصر للقسم"></textarea></div>
+              <div><label>الحالة</label><select id="s_active"><option value="true">نشط</option><option value="false">مخفي</option></select></div>
+            </div>
+            <div class="actions" style="margin-top:12px">
+              <button id="addSectionBtn">حفظ القسم</button>
+              <button class="btn alt" id="clearSectionBtn">قسم جديد</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="search" class="panel">
+    <div class="card">
+      <div class="card-head"><h2>البحث السريع داخل البوابة</h2></div>
+      <div class="card-body">
+        <div class="search-box">
+          <input id="searchInput" placeholder="ابحث في أسماء الملفات أو الأقسام أو تقارير المعلمين">
+          <button onclick="runSearch()">بحث</button>
+        </div>
+        <div id="searchResults" class="list" style="margin-top:16px"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="panel">
+    <div class="grid top">
+      <div class="card">
+        <div class="card-head"><h2>تسجيل الدخول</h2></div>
+        <div class="card-body">
+          <div class="notice ok">يمكن للمعلم تسجيل الدخول أو إنشاء حساب جديد ببريده الإلكتروني مباشرة، ثم تُحفظ بياناته تلقائيًا داخل مجموعة <strong>users</strong> في Firestore.</div>
+          <div class="form-grid" style="margin-top:12px">
+            <div><label>البريد الإلكتروني</label><input id="loginEmail" type="email" placeholder="name@example.com"></div>
+            <div><label>كلمة المرور</label><input id="loginPassword" type="password" placeholder="********"></div>
+          </div>
+          <div class="actions" style="margin-top:12px">
+            <button id="loginBtn">تسجيل الدخول</button>
+            <button class="btn alt" id="fillAdminBtn">تعبئة تجريبية</button>
+          </div>
+          <div class="notice" style="margin-top:16px">إذا لم يكن لديك حساب، أنشئ حسابًا جديدًا كمعلم من النموذج التالي.</div>
+          <div class="form-grid" style="margin-top:12px">
+            <div><label>اسم المعلم</label><input id="registerName" placeholder="مثال: أحمد سالم الشهري"></div>
+            <div><label>البريد الإلكتروني الجديد</label><input id="registerEmail" type="email" placeholder="name@example.com"></div>
+            <div><label>كلمة المرور الجديدة</label><input id="registerPassword" type="password" placeholder="8 أحرف فأكثر"></div>
+            <div><label>تأكيد كلمة المرور</label><input id="registerPassword2" type="password" placeholder="أعد كتابة كلمة المرور"></div>
+          </div>
+          <div class="actions" style="margin-top:12px">
+            <button id="registerBtn" class="btn gold">تسجيل جديد للمعلم</button>
+          </div>
+          <div id="loginMsg" class="notice hidden" style="margin-top:12px"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>المجموعات المطلوبة في Firebase</h2></div>
+        <div class="card-body small">
+          <div><strong>users</strong> — وثيقة لكل مستخدم بالـ uid وفيها: name, email, role, active</div>
+          <div style="margin-top:8px"><strong>sections</strong> — title, description, allowedRoles, viewRoles, isActive, createdAt</div>
+          <div style="margin-top:8px"><strong>teacher_reports</strong> — sectionId, teacher, title, notes, fileUrl, fileId, fileName, link, uploadedBy</div>
+          <div style="margin-top:8px"><strong>html_pages</strong> — sectionId, title, notes, fileName, content, uploadedBy, createdAt</div>
+          <div style="margin-top:8px"><strong>roles:</strong> admin / teacher / viewer</div>
+          <div style="margin-top:8px"><strong>مهم:</strong> فعّل Email/Password من Authentication حتى يعمل التسجيل الجديد للمعلمين.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="previewModal" class="preview-modal" onclick="if(event.target===this) closePreviewModal()">
+    <div class="preview-shell">
+      <div class="preview-head">
+        <h2 id="previewTitle" class="preview-title">معاينة الملف</h2>
+        <div class="preview-tools">
+          <a id="previewOpenBtn" class="btn alt hidden" target="_blank" rel="noopener">فتح في تبويب جديد</a>
+          <button class="btn danger" onclick="closePreviewModal()">إغلاق</button>
+        </div>
+      </div>
+      <div class="preview-body">
+        <iframe id="previewFrame" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
+        <pre id="previewCode" class="hidden"></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">بوابة التحسين المدرسي V6 — تعديل الأقسام + حفظ ملفات HTML داخل الموقع.</div>
+</div>
+
+<script>
+const portalFiles = [];
+
+const defaultSectionTitles = [
+  'التنويع في استراتيجيات التدريس',
+  'التقويم المتنوع',
+  'التغذية الراجعة',
+  'التقويم الخارجي',
+  'تقارير المعلمين'
+];
+
+const quickSections = [
+  {title:'بناء الخطة', sub:'استعراض ملفات البناء', tab:'plans'},
+  {title:'تنفيذ الخطة', sub:'متابعة التنفيذ', tab:'plans'},
+  {title:'تقارير المعلمين', sub:'رفع وتوثيق التقارير', tab:'teachers'},
+  {title:'ملفات HTML', sub:'حفظ الصفحات داخل الموقع', tab:'htmlfiles'},
+  {title:'الأقسام', sub:'من Firestore', tab:'sections'}
+];
+
+let sections = [];
+let teacherReports = [];
+let htmlPages = [];
+let plansFiles = [];
+let currentUser = null;
+let currentProfile = null;
+
+function goTab(id){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active', t.dataset.tab===id));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active', p.id===id));
+}
+function canUpload(){ return currentProfile && ['admin','teacher'].includes(currentProfile.role) && currentProfile.active !== false; }
+function isAdmin(){ return currentProfile && currentProfile.role === 'admin' && currentProfile.active !== false; }
+function roleText(){ return currentProfile ? currentProfile.role : '-'; }
+function showMsg(el, type, msg){ el.className = 'notice ' + (type || ''); el.textContent = msg; el.classList.remove('hidden'); }
+function fileCard(f){
+  return `
+    <div class="resource">
+      <h3>${f.title}</h3>
+      <div class="meta"><span class="pill">${f.section}</span><span>${f.type}</span></div>
+      <div class="small muted">${f.note}</div>
+      <div class="actions" style="margin-top:12px">
+        <a class="btn" href="${encodeURI(f.path)}" target="_blank">فتح الملف</a>
+        <button class="btn alt" onclick="previewFile('${encodeURIComponent(f.path)}','${encodeURIComponent(f.title)}')">معاينة داخل البوابة</button>
+      </div>
+    </div>`;
+}
+function previewFile(pathEnc, titleEnc){
+  const path = decodeURIComponent(pathEnc);
+  const title = decodeURIComponent(titleEnc);
+  openPreviewModal({ title, url: encodeURI(path), showOpenButton: true });
+  goTab('plans');
+}
+function renderQuickLinks(){
+  document.getElementById('quickLinks').innerHTML = quickSections.map(q => `<a href="#" class="quick-link" onclick="goTab('${q.tab}');return false;">${q.title}<span>${q.sub}</span></a>`).join('');
+}
+function getDrivePreviewUrl(fileId='', fileUrl=''){
+  if(fileId) return `https://drive.google.com/file/d/${fileId}/preview`;
+  return fileUrl || '';
+}
+function renderHomeSections(){
+  const box = document.getElementById('homeSections');
+  if(!box) return;
+  if(plansFiles.length){
+    box.innerHTML = plansFiles.slice(0,6).map(p => `
+      <div class="resource">
+        <h3>${p.title || 'ملف خطة'}</h3>
+        <div class="meta"><span class="pill">${p.type || '-'}</span><span>${p.fileName || ''}</span></div>
+        <div class="small muted">${p.notes || 'ملف مرفوع من البوابة'}</div>
+        <div class="actions" style="margin-top:12px">
+          <button class="btn" onclick="window.previewPlanFile('${p.id}')">معاينة داخل البوابة</button>
+          <a class="btn alt" href="${p.fileUrl || '#'}" target="_blank">فتح الملف</a>
+        </div>
+      </div>`).join('');
+  }else{
+    box.innerHTML = '<div class="notice warn">لا توجد ملفات خطط مرفوعة بعد. ارفع الملفات من تبويب ملفات الخطط.</div>';
+  }
+}
+function renderPlans(){
+  const box = document.getElementById('plansList');
+  if(!box) return;
+  if(!plansFiles.length){
+    box.innerHTML = '<div class="notice warn">لا توجد ملفات خطط مرفوعة بعد.</div>';
+    return;
+  }
+  box.innerHTML = plansFiles.map(p => `
+    <div class="item">
+      <h4>${p.title || 'ملف خطة'}</h4>
+      <div class="meta">
+        <span class="pill">${p.type || '-'}</span>
+        <span>${p.fileName || '-'}</span>
+        <span>${p.createdAtText || ''}</span>
+      </div>
+      <div>${p.notes || '<span class="muted">بدون ملاحظات</span>'}</div>
+      <div class="actions" style="margin-top:12px">
+        <button class="btn" onclick="window.previewPlanFile('${p.id}')">معاينة داخل البوابة</button>
+        <a class="btn alt" target="_blank" href="${p.fileUrl || '#'}">فتح الملف</a>
+        ${canUpload() ? `<button class="btn danger" onclick="window.deletePlanFile('${p.id}')">حذف</button>` : ''}
+      </div>
+    </div>`).join('');
+}
+function fillSectionsSelect(){
+  const merged = [...sections];
+  defaultSectionTitles.forEach((title, i) => {
+    if(!merged.some(s => (s.title || '').trim() === title)){
+      merged.push({id:'builtin_' + (i+1), title, description:'قسم افتراضي حتى يتم إنشاؤه في Firestore', isBuiltin:true});
+    }
+  });
+  const options = merged.length
+    ? '<option value="">اختر القسم</option>' + merged.map(s => `<option value="${s.id}">${s.title}</option>`).join('')
+    : '<option value="">لا توجد أقسام بعد</option>';
+  const sel = document.getElementById('t_section');
+  const hSel = document.getElementById('h_section');
+  const editSel = document.getElementById('edit_section_select');
+  if(sel) sel.innerHTML = options;
+  if(hSel) hSel.innerHTML = options;
+  if(editSel) editSel.innerHTML = '<option value="">قسم جديد</option>' + sections.map(s => `<option value="${s.id}">${s.title}</option>`).join('');
+}
+
+function getSectionLike(idOrTitle=''){
+  const value = (idOrTitle || '').trim();
+  if(!value) return null;
+  return sections.find(s => s.id === value || (s.title || '').trim() === value) ||
+         defaultSectionTitles.map((t,i)=>({id:'builtin_' + (i+1), title:t, isBuiltin:true})).find(s => s.id === value || s.title === value) || null;
+}
+
+async function ensureSectionExists(selectedId, customTitle, defaultDescription='تمت إضافته من داخل البوابة'){
+  const api = window.firestoreApi;
+  const db = window.firebaseDb;
+  if(!api || !db) throw new Error('Firebase غير جاهز بعد. أعد تسجيل الدخول ثم حاول مرة أخرى.');
+  const cleanCustom = (customTitle || '').trim();
+  if(cleanCustom){
+    const existing = getSectionLike(cleanCustom);
+    if(existing && !String(existing.id).startsWith('builtin_')) return existing;
+    const ref = await api.addDoc(api.collection(db, 'sections'), {
+      title: cleanCustom,
+      description: defaultDescription,
+      allowedRoles:['admin','teacher'],
+      viewRoles:['admin','teacher','viewer'],
+      isActive:true,
+      createdAt: api.serverTimestamp(),
+      createdBy: currentUser?.uid || ''
+    });
+    if(typeof loadSectionsFromFirebase === 'function') await loadSectionsFromFirebase();
+    return sections.find(s => s.id === ref.id) || {id:ref.id, title:cleanCustom};
+  }
+  const selected = getSectionLike(selectedId);
+  if(!selected) return null;
+  if(!String(selected.id).startsWith('builtin_')) return selected;
+  const ref = await api.addDoc(api.collection(db, 'sections'), {
+    title: selected.title,
+    description: defaultDescription,
+    allowedRoles:['admin','teacher'],
+    viewRoles:['admin','teacher','viewer'],
+    isActive:true,
+    createdAt: api.serverTimestamp(),
+    createdBy: currentUser?.uid || ''
+  });
+  if(typeof loadSectionsFromFirebase === 'function') await loadSectionsFromFirebase();
+  return sections.find(s => s.id === ref.id) || {id:ref.id, title:selected.title};
+}
+function clearTeacherForm(){
+  ['t_teacher','t_title','t_cat','t_link','t_notes','t_section_custom'].forEach(id=>{ const el=document.getElementById(id); if(el) el.value=''; });
+  document.getElementById('t_file').value='';
+}
+function clearHtmlForm(){
+  ['h_title','h_notes','h_section_custom'].forEach(id=>{ const el=document.getElementById(id); if(el) el.value=''; });
+  document.getElementById('h_file').value='';
+  const hSel = document.getElementById('h_section');
+  if(hSel && hSel.options.length) hSel.selectedIndex = 0;
+}
+function clearPlanForm(){
+  ['plan_title','plan_notes'].forEach(id=>{ const el=document.getElementById(id); if(el) el.value=''; });
+  const f = document.getElementById('plan_file'); if(f) f.value='';
+  const t = document.getElementById('plan_type'); if(t && t.options.length) t.selectedIndex = 0;
+}
+function fillSectionEditor(id=''){
+  const sel = document.getElementById('edit_section_select');
+  const section = sections.find(s=>s.id===id);
+  if(sel) sel.value = id || '';
+  document.getElementById('s_title').value = section?.title || '';
+  document.getElementById('s_desc').value = section?.description || '';
+  document.getElementById('s_active').value = String(section?.isActive !== false);
+}
+function renderSections(){
+  const box = document.getElementById('sectionsList');
+  if(!sections.length){ box.innerHTML = '<div class="empty">لا توجد أقسام بعد في Firestore.</div>'; }
+  else {
+    box.innerHTML = sections.map(s => `
+      <div class="section-mini">
+        <div class="meta"><span class="pill">${s.id}</span><span>${s.isActive !== false ? 'نشط' : 'مخفي'}</span></div>
+        <h4>${s.title || 'بدون عنوان'}</h4>
+        <div class="small muted">${s.description || ''}</div>
+        <div class="small" style="margin-top:8px">الأدوار المسموح لها بالرفع: ${(s.allowedRoles||[]).join(' ، ') || '-'}</div>
+        <div class="small">أدوار العرض: ${(s.viewRoles||[]).join(' ، ') || '-'}</div>
+        ${isAdmin() ? `<div class="actions"><button class="btn alt small" onclick="window.fillSectionEditor('${s.id}')">تعديل القسم</button></div>` : ''}
+      </div>`).join('');
+  }
+  document.getElementById('sectionCount').textContent = sections.length;
+  fillSectionsSelect();
+}
+function renderTeacherReports(){
+  const list = document.getElementById('teacherList');
+  if(!teacherReports.length){
+    list.innerHTML = '<div class="notice warn">لا توجد تقارير محفوظة بعد.</div>';
+  }else{
+    list.innerHTML = teacherReports.map(r => `
+      <div class="item">
+        <h4>${r.title || 'بدون عنوان'}</h4>
+        <div class="meta">
+          <span class="pill">${r.category || '-'}</span>
+          <span>المعلم: ${r.teacher || '-'}</span>
+          <span>القسم: ${r.sectionTitle || '-'}</span>
+          <span>${r.createdAtText || ''}</span>
+        </div>
+        <div>${r.notes || '<span class="muted">بدون ملاحظات</span>'}</div>
+        <div class="actions" style="margin-top:12px">
+          ${r.link ? `<a class="btn" target="_blank" href="${r.link}">فتح الرابط</a>` : ''}
+          ${r.fileUrl ? `<a class="btn alt" target="_blank" href="${r.fileUrl}">فتح الملف</a>` : ''}
+          ${canUpload() ? `<button class="btn danger" onclick="window.deleteTeacherReport('${r.id}')">حذف</button>` : ''}
+        </div>
+      </div>`).join('');
+  }
+  document.getElementById('reportCount').textContent = teacherReports.length;
+  document.getElementById('k_all').textContent = teacherReports.length;
+  document.getElementById('k_files').textContent = teacherReports.filter(r=>!!r.fileUrl).length;
+  document.getElementById('k_links').textContent = teacherReports.filter(r=>!!r.link).length;
+}
+function renderHtmlPages(){
+  const list = document.getElementById('htmlList');
+  if(!list) return;
+  if(!htmlPages.length){
+    list.innerHTML = '<div class="notice warn">لا توجد صفحات HTML محفوظة بعد.</div>';
+    return;
+  }
+  list.innerHTML = htmlPages.map(p => `
+    <div class="item">
+      <h4>${p.title || p.fileName || 'صفحة HTML'}</h4>
+      <div class="meta">
+        <span class="pill">${p.sectionTitle || '-'}</span>
+        <span>${p.fileName || '-'}</span>
+        <span>${p.createdAtText || ''}</span>
+      </div>
+      <div>${p.notes || '<span class="muted">بدون ملاحظات</span>'}</div>
+      <div class="actions" style="margin-top:12px">
+        <button class="btn" onclick="window.previewSavedHtml('${p.id}')">معاينة الصفحة</button>
+        <button class="btn alt" onclick="window.downloadSavedHtml('${p.id}')">تنزيل الملف</button>
+        <button class="btn gold" onclick="window.copySavedHtml('${p.id}')">نسخ الكود</button>
+        ${canUpload() ? `<button class="btn danger" onclick="window.deleteHtmlPage('${p.id}')">حذف</button>` : ''}
+      </div>
+    </div>`).join('');
+}
+window.previewSavedHtml = function(id){
+  const page = htmlPages.find(x=>x.id===id);
+  if(!page) return;
+  openPreviewModal({
+    title: page.title || page.fileName || 'صفحة HTML',
+    html: page.content || '',
+    code: page.content || '',
+    showOpenButton: false
+  });
+  goTab('htmlfiles');
+};
+window.downloadSavedHtml = function(id){
+  const page = htmlPages.find(x=>x.id===id);
+  if(!page) return;
+  const blob = new Blob([page.content || ''], {type:'text/html;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = page.fileName || 'page.html';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url), 1500);
+};
+window.copySavedHtml = async function(id){
+  const page = htmlPages.find(x=>x.id===id);
+  if(!page) return;
+  try{ await navigator.clipboard.writeText(page.content || ''); alert('تم نسخ كود الصفحة'); }
+  catch(err){ alert('تعذر نسخ الكود'); }
+};
+window.deleteTeacherReport = async function(id){
+  if(!confirm('هل تريد حذف هذا التقرير من البوابة؟')) return;
+  if(!window.firestoreApi || !window.firebaseDb){ alert('Firebase غير جاهز بعد.'); return; }
+  try{
+    await window.firestoreApi.deleteDoc(window.firestoreApi.doc(window.firebaseDb, 'teacher_reports', id));
+    teacherReports = teacherReports.filter(x=>x.id!==id);
+    if(typeof window.loadTeacherReportsFromFirebase === 'function') await window.loadTeacherReportsFromFirebase();
+    renderAll();
+    alert('تم حذف التقرير بنجاح من البوابة');
+  }catch(err){
+    console.error(err);
+    alert('تعذر حذف التقرير: ' + (err.message || err));
+  }
+};
+window.deleteHtmlPage = async function(id){
+  if(!confirm('هل تريد حذف صفحة HTML هذه من البوابة؟')) return;
+  if(!window.firestoreApi || !window.firebaseDb){ alert('Firebase غير جاهز بعد.'); return; }
+  try{
+    await window.firestoreApi.deleteDoc(window.firestoreApi.doc(window.firebaseDb, 'html_pages', id));
+    htmlPages = htmlPages.filter(x=>x.id!==id);
+    if(typeof window.loadHtmlPagesFromFirebase === 'function') await window.loadHtmlPagesFromFirebase();
+    renderAll();
+    alert('تم حذف صفحة HTML بنجاح من البوابة');
+  }catch(err){
+    console.error(err);
+    alert('تعذر حذف الصفحة: ' + (err.message || err));
+  }
+};
+window.previewPlanFile = function(id){
+  const item = plansFiles.find(x=>x.id===id);
+  if(!item) return;
+  openPreviewModal({ title: item.title || item.fileName || 'ملف خطة', url: getDrivePreviewUrl(item.fileId, item.fileUrl), showOpenButton: true });
+  goTab('plans');
+};
+window.deletePlanFile = async function(id){
+  if(!confirm('هل تريد حذف ملف الخطة هذا من البوابة؟')) return;
+  if(!window.firestoreApi || !window.firebaseDb){ alert('Firebase غير جاهز بعد.'); return; }
+  try{
+    await window.firestoreApi.deleteDoc(window.firestoreApi.doc(window.firebaseDb, 'plans_files', id));
+    plansFiles = plansFiles.filter(x=>x.id!==id);
+    if(typeof window.loadPlansFromFirebase === 'function') await window.loadPlansFromFirebase();
+    renderAll();
+    alert('تم حذف ملف الخطة بنجاح من البوابة');
+  }catch(err){
+    console.error(err);
+    alert('تعذر حذف ملف الخطة: ' + (err.message || err));
+  }
+};
+function escapeHtml(str=''){
+  return str.replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+function openPreviewModal({ title='', url='', html='', code='', showOpenButton=false } = {}){
+  const modal = document.getElementById('previewModal');
+  const frame = document.getElementById('previewFrame');
+  const codeBox = document.getElementById('previewCode');
+  const titleEl = document.getElementById('previewTitle');
+  const openBtn = document.getElementById('previewOpenBtn');
+  if(!modal || !frame || !codeBox || !titleEl || !openBtn) return;
+  titleEl.textContent = title || 'معاينة الملف';
+  frame.classList.remove('hidden');
+  codeBox.classList.add('hidden');
+  openBtn.classList.toggle('hidden', !showOpenButton || !url);
+  if(showOpenButton && url){ openBtn.href = url; }
+  if(url){
+    frame.removeAttribute('srcdoc');
+    frame.src = url;
+  }else{
+    frame.src = 'about:blank';
+    frame.srcdoc = html || '<div style="padding:2rem;font-family:Tajawal,Arial,sans-serif">لا توجد معاينة متاحة</div>';
+  }
+  if(code){
+    codeBox.textContent = code;
+    codeBox.classList.remove('hidden');
+  }else{
+    codeBox.textContent = '';
+  }
+  modal.classList.add('show');
+  document.body.classList.add('modal-open');
+}
+function closePreviewModal(){
+  const modal = document.getElementById('previewModal');
+  const frame = document.getElementById('previewFrame');
+  const codeBox = document.getElementById('previewCode');
+  if(frame){ frame.src = 'about:blank'; frame.removeAttribute('srcdoc'); }
+  if(codeBox){ codeBox.textContent = ''; codeBox.classList.add('hidden'); }
+  if(modal) modal.classList.remove('show');
+  document.body.classList.remove('modal-open');
+}
+function renderRoleUI(){
+  const gate = document.getElementById('teacherGate');
+  const formCard = document.getElementById('teacherFormCard');
+  const addGate = document.getElementById('sectionAddGate');
+  const userRole = document.getElementById('userRole');
+  const miniRole = document.getElementById('miniRole');
+  if(currentProfile){
+    document.getElementById('authState').textContent = `${currentProfile.name || currentUser?.email || 'مستخدم'} — ${currentUser?.email || ''}`;
+    userRole.textContent = `الدور: ${currentProfile.role || '-'}`;
+    userRole.classList.remove('hidden');
+    miniRole.textContent = currentProfile.role || '-';
+    const teacherInput = document.getElementById('t_teacher');
+    if(teacherInput && !teacherInput.value && currentProfile.name) teacherInput.value = currentProfile.name;
+  }else if(currentUser){
+    document.getElementById('authState').textContent = currentUser.email || 'مستخدم';
+    userRole.textContent = 'بدون وثيقة users';
+    userRole.classList.remove('hidden');
+    miniRole.textContent = '?';
+  }else{
+    document.getElementById('authState').textContent = 'غير مسجل الدخول';
+    userRole.classList.add('hidden');
+    miniRole.textContent = '-';
+  }
+
+  if(canUpload()){
+    gate.className = 'notice ok';
+    gate.textContent = 'مسموح لك برفع التقارير لأن دورك admin أو teacher.';
+    formCard.classList.remove('hidden');
+    document.getElementById('uploaderState').textContent = 'نعم';
+  }else if(currentProfile && currentProfile.role === 'viewer'){
+    gate.className = 'notice warn';
+    gate.textContent = 'أنت في وضع العرض فقط. تستطيع مشاهدة التقارير دون رفع أو تعديل.';
+    formCard.classList.add('hidden');
+    document.getElementById('uploaderState').textContent = 'لا';
+  }else{
+    gate.className = 'notice warn';
+    gate.textContent = 'سجّل الدخول أولًا بحساب admin أو teacher لرفع التقارير.';
+    formCard.classList.add('hidden');
+    document.getElementById('uploaderState').textContent = 'لا';
+  }
+
+  const htmlGate = document.getElementById('htmlGate');
+  const htmlCard = document.getElementById('htmlUploadCard');
+  if(canUpload()){
+    htmlGate.className = 'notice ok';
+    htmlGate.textContent = 'يمكنك رفع ملفات HTML وحفظها داخل الموقع.';
+    htmlCard.classList.remove('hidden');
+  }else{
+    htmlGate.className = 'notice warn';
+    htmlGate.textContent = 'هذه الوظيفة متاحة للمدير والمعلم فقط.';
+    htmlCard.classList.add('hidden');
+  }
+
+  const plansGate = document.getElementById('plansGate');
+  const plansCard = document.getElementById('plansUploadCard');
+  if(plansGate && plansCard){
+    if(canUpload()){
+      plansGate.className = 'notice ok';
+      plansGate.textContent = 'يمكنك رفع ملفات الخطط مباشرة من الموقع إلى Google Drive.';
+      plansCard.classList.remove('hidden');
+    }else{
+      plansGate.className = 'notice warn';
+      plansGate.textContent = 'هذه الوظيفة متاحة للمدير والمعلم فقط. يمكنك الاستعراض بدون رفع.';
+      plansCard.classList.add('hidden');
+    }
+  }
+
+  if(isAdmin()){
+    addGate.className = 'notice ok';
+    addGate.textContent = 'أنت مدير النظام. يمكنك إضافة الأقسام وتعديلها.';
+    document.getElementById('addSectionBtn').disabled = false;
+    document.getElementById('clearSectionBtn').disabled = false;
+    document.getElementById('edit_section_select').disabled = false;
+  }else{
+    addGate.className = 'notice warn';
+    addGate.textContent = 'هذه الوظيفة متاحة للمدير فقط.';
+    document.getElementById('addSectionBtn').disabled = true;
+    document.getElementById('clearSectionBtn').disabled = true;
+    document.getElementById('edit_section_select').disabled = true;
+  }
+}
+function runSearch(){
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  const box = document.getElementById('searchResults');
+  if(!q){ box.innerHTML = '<div class="notice warn">اكتب كلمة للبحث.</div>'; return; }
+  const fileHits = portalFiles.filter(f => [f.title,f.section,f.note,f.path].join(' ').toLowerCase().includes(q));
+  const sectionHits = sections.filter(s => [s.title,s.description,(s.allowedRoles||[]).join(' '),(s.viewRoles||[]).join(' ')].join(' ').toLowerCase().includes(q));
+  const reportHits = teacherReports.filter(r => [r.teacher,r.title,r.category,r.notes,r.link,r.sectionTitle].join(' ').toLowerCase().includes(q));
+  const htmlHits = htmlPages.filter(h => [h.title,h.fileName,h.notes,h.sectionTitle].join(' ').toLowerCase().includes(q));
+  const plansHits = plansFiles.filter(p => [p.title,p.type,p.notes,p.fileName,p.uploadedByName].join(' ').toLowerCase().includes(q));
+  let html = '';
+  if(fileHits.length){ html += `<div class="item"><h4>نتائج الملفات</h4>${fileHits.map(f=>`<div class="small" style="margin:8px 0"><strong>${f.title}</strong> — ${f.note}</div>`).join('')}</div>`; }
+  if(sectionHits.length){ html += `<div class="item"><h4>نتائج الأقسام</h4>${sectionHits.map(s=>`<div class="small" style="margin:8px 0"><strong>${s.title}</strong> — ${s.description || ''}</div>`).join('')}</div>`; }
+  if(reportHits.length){ html += `<div class="item"><h4>نتائج التقارير</h4>${reportHits.map(r=>`<div class="small" style="margin:8px 0"><strong>${r.title}</strong> — ${r.teacher || ''}</div>`).join('')}</div>`; }
+  if(htmlHits.length){ html += `<div class="item"><h4>نتائج صفحات HTML</h4>${htmlHits.map(h=>`<div class="small" style="margin:8px 0"><strong>${h.title || h.fileName}</strong> — ${h.sectionTitle || ''}</div>`).join('')}</div>`; }
+  if(plansHits.length){ html += `<div class="item"><h4>نتائج ملفات الخطط</h4>${plansHits.map(p=>`<div class="small" style="margin:8px 0"><strong>${p.title}</strong> — ${p.type || ''}</div>`).join('')}</div>`; }
+  box.innerHTML = html || '<div class="notice warn">لا توجد نتائج مطابقة.</div>';
+}
+function renderAll(){ renderQuickLinks(); renderHomeSections(); renderPlans(); renderSections(); renderTeacherReports(); renderHtmlPages(); renderRoleUI(); document.getElementById('statFiles').textContent = plansFiles.length; }
+// إتاحة الدوال المطلوبة للأزرار المضمنة داخل HTML
+window.goTab = goTab;
+window.previewFile = previewFile;
+window.clearTeacherForm = clearTeacherForm;
+window.clearHtmlForm = clearHtmlForm;
+window.clearPlanForm = clearPlanForm;
+window.runSearch = runSearch;
+window.fillSectionEditor = fillSectionEditor;
+window.closePreviewModal = closePreviewModal;
+
+window.fillSectionEditor = fillSectionEditor;
+document.getElementById('fillAdminBtn').addEventListener('click', ()=>{
+  document.getElementById('loginEmail').value = 'admin@school.com';
+  document.getElementById('loginPassword').value = '12345678';
+});
+renderAll();
+</script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, collection, addDoc, getDocs, query, orderBy, serverTimestamp, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCKJCXpur4sqyqMFNq9K5cfHbZt3b3E4No",
+  authDomain: "tahseen-a6394.firebaseapp.com",
+  projectId: "tahseen-a6394",
+  storageBucket: "tahseen-a6394.firebasestorage.app",
+  messagingSenderId: "403636402275",
+  appId: "1:403636402275:web:2fd49be039a75922516056",
+  measurementId: "G-NVEHL1NSSP"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const APPS_SCRIPT_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbwi5LqFQL6pMBIjFjpdXBQvbl2mlCsz7HiBMF9K2m5BwwWShQGiGyIemsjvpPuiX_EPog/exec";
+window.firebaseApp = app;
+window.firebaseAuth = auth;
+window.firebaseDb = db;
+window.appsScriptUploadUrl = APPS_SCRIPT_UPLOAD_URL;
+window.firestoreApi = { collection, addDoc, serverTimestamp, updateDoc, deleteDoc, doc, setDoc };
+
+document.getElementById('connState').textContent = 'Firebase + Google Drive متصل';
+document.getElementById('signOutBtn').addEventListener('click', async ()=>{ await signOut(auth); });
+document.getElementById('loginBtn').addEventListener('click', loginNow);
+document.getElementById('registerBtn').addEventListener('click', registerNow);
+document.getElementById('saveReportBtn').addEventListener('click', saveTeacherReportToFirebase);
+document.getElementById('saveHtmlBtn').addEventListener('click', saveHtmlPageToFirebase);
+document.getElementById('savePlanBtn').addEventListener('click', savePlanFileToFirebase);
+document.getElementById('addSectionBtn').addEventListener('click', addSectionToFirebase);
+document.getElementById('clearSectionBtn').addEventListener('click', ()=>fillSectionEditor(''));
+document.getElementById('edit_section_select').addEventListener('change', e=>fillSectionEditor(e.target.value));
+
+async function loginNow(){
+  const email = document.getElementById('loginEmail').value.trim();
+  const password = document.getElementById('loginPassword').value;
+  const msg = document.getElementById('loginMsg');
+  if(!email || !password){ showMsg(msg,'warn','أدخل البريد الإلكتروني وكلمة المرور.'); return; }
+  try{
+    document.getElementById('authState').textContent = 'جارٍ تسجيل الدخول...';
+    await signInWithEmailAndPassword(auth, email, password);
+    showMsg(msg,'ok','تم تسجيل الدخول بنجاح.');
+  }catch(err){
+    showMsg(msg,'error','فشل تسجيل الدخول: ' + (err.message || err.code));
+  }
+}
+
+async function registerNow(){
+  const name = document.getElementById('registerName').value.trim();
+  const email = document.getElementById('registerEmail').value.trim();
+  const password = document.getElementById('registerPassword').value;
+  const password2 = document.getElementById('registerPassword2').value;
+  const msg = document.getElementById('loginMsg');
+
+  if(!name || !email || !password || !password2){
+    showMsg(msg, 'warn', 'أكمل جميع بيانات التسجيل الجديد.');
+    return;
+  }
+  if(password.length < 8){
+    showMsg(msg, 'warn', 'كلمة المرور يجب أن تكون 8 أحرف فأكثر.');
+    return;
+  }
+  if(password !== password2){
+    showMsg(msg, 'warn', 'كلمتا المرور غير متطابقتين.');
+    return;
+  }
+
+  try{
+    showMsg(msg, 'ok', 'جارٍ إنشاء الحساب...');
+    const cred = await createUserWithEmailAndPassword(auth, email, password);
+    await setDoc(doc(db, 'users', cred.user.uid), {
+      name,
+      email,
+      role: 'teacher',
+      active: true,
+      createdAt: serverTimestamp(),
+      createdAtText: new Date().toLocaleString('ar-SA')
+    });
+    showMsg(msg, 'ok', 'تم إنشاء الحساب بنجاح ويمكنك الآن استخدام الموقع.');
+    document.getElementById('registerName').value = '';
+    document.getElementById('registerEmail').value = '';
+    document.getElementById('registerPassword').value = '';
+    document.getElementById('registerPassword2').value = '';
+  }catch(err){
+    console.error(err);
+    showMsg(msg, 'error', 'فشل إنشاء الحساب: ' + (err.message || err.code || err));
+  }
+}
+
+onAuthStateChanged(auth, async (user)=>{
+  currentUser = user || null;
+  document.getElementById('signOutBtn').classList.toggle('hidden', !user);
+  if(user){
+    await loadUserProfile(user.uid);
+    await loadSectionsFromFirebase();
+    await Promise.all([loadTeacherReportsFromFirebase(), loadHtmlPagesFromFirebase(), loadPlansFromFirebase()]);
+  }else{
+    currentProfile = null;
+    sections = [];
+    teacherReports = [];
+    htmlPages = [];
+    plansFiles = [];
+  }
+  renderAll();
+});
+
+async function loadUserProfile(uid){
+  try{
+    const snap = await getDoc(doc(db, 'users', uid));
+    currentProfile = snap.exists() ? {id:snap.id, ...snap.data()} : null;
+  }catch(err){
+    console.error(err);
+    currentProfile = null;
+  }
+}
+
+window.loadSectionsFromFirebase = loadSectionsFromFirebase;
+async function loadSectionsFromFirebase(){
+  try{
+    const snap = await getDocs(collection(db, 'sections'));
+    sections = snap.docs.map(d=>({id:d.id, ...d.data()})).filter(s=>s.isActive !== false);
+  }catch(err){
+    console.error(err);
+    sections = [];
+  }
+}
+
+window.loadTeacherReportsFromFirebase = loadTeacherReportsFromFirebase;
+async function loadTeacherReportsFromFirebase(){
+  try{
+    const qy = query(collection(db, 'teacher_reports'), orderBy('createdAt', 'desc'));
+    const snap = await getDocs(qy);
+    teacherReports = snap.docs.map(d=>{
+      const data = d.data();
+      const sec = sections.find(s=>s.id === data.sectionId);
+      return {
+        id:d.id,
+        ...data,
+        sectionTitle: data.sectionTitle || sec?.title || '-',
+        createdAtText: data.createdAt?.toDate ? data.createdAt.toDate().toLocaleString('ar-SA') : (data.createdAtText || '')
+      };
+    });
+  }catch(err){
+    console.error(err);
+    teacherReports = [];
+  }
+}
+
+window.loadPlansFromFirebase = loadPlansFromFirebase;
+async function loadPlansFromFirebase(){
+  try{
+    const qy = query(collection(db, 'plans_files'), orderBy('createdAt', 'desc'));
+    const snap = await getDocs(qy);
+    plansFiles = snap.docs.map(d=>({
+      id:d.id,
+      ...d.data(),
+      createdAtText: d.data().createdAt?.toDate ? d.data().createdAt.toDate().toLocaleString('ar-SA') : (d.data().createdAtText || '')
+    }));
+  }catch(err){
+    console.error(err);
+    plansFiles = [];
+  }
+}
+
+window.loadHtmlPagesFromFirebase = loadHtmlPagesFromFirebase;
+async function loadHtmlPagesFromFirebase(){
+  try{
+    const qy = query(collection(db, 'html_pages'), orderBy('createdAt', 'desc'));
+    const snap = await getDocs(qy);
+    htmlPages = snap.docs.map(d=>{
+      const data = d.data();
+      const sec = sections.find(s=>s.id === data.sectionId);
+      return {
+        id:d.id,
+        ...data,
+        sectionTitle: data.sectionTitle || sec?.title || '-',
+        createdAtText: data.createdAt?.toDate ? data.createdAt.toDate().toLocaleString('ar-SA') : (data.createdAtText || '')
+      };
+    });
+  }catch(err){
+    console.error(err);
+    htmlPages = [];
+  }
+}
+
+async function saveTeacherReportToFirebase(){
+  if(!canUpload()){ alert('ليس لديك صلاحية رفع التقارير.'); return; }
+  const teacher = document.getElementById('t_teacher').value.trim();
+  const title = document.getElementById('t_title').value.trim();
+  let sectionId = document.getElementById('t_section').value;
+  const customSectionTitle = (document.getElementById('t_section_custom')?.value || '').trim();
+  const category = document.getElementById('t_cat').value.trim();
+  const link = document.getElementById('t_link').value.trim();
+  const notes = document.getElementById('t_notes').value.trim();
+  const file = document.getElementById('t_file').files[0];
+  let section = getSectionLike(sectionId);
+  if(!teacher || !title || (!sectionId && !customSectionTitle)){ alert('أدخل اسم المعلم وعنوان التقرير والقسم.'); return; }
+  if(!file && !link){ alert('أرفق ملفًا أو ضع رابطًا مباشرًا للشاهد.'); return; }
+
+  let fileUrl = '';
+  let fileName = '';
+  let fileId = '';
+
+  try{
+    section = await ensureSectionExists(sectionId, customSectionTitle, 'تمت إضافته من نموذج تقارير المعلمين');
+    if(!section){ throw new Error('تعذر تحديد القسم'); }
+    sectionId = section.id;
+    if(file){
+      const result = await uploadFileToDrive({
+        section: section?.title || '',
+        file,
+        teacherName: teacher,
+        note: [title, notes].filter(Boolean).join(' | ')
+      });
+      if(!result?.ok){
+        throw new Error(result?.error || 'تعذر رفع الملف إلى Google Drive');
+      }
+      fileUrl = result.fileUrl || '';
+      fileName = result.fileName || file.name || '';
+      fileId = result.fileId || '';
+    }
+
+    await addDoc(collection(db, 'teacher_reports'), {
+      teacher,
+      title,
+      sectionId,
+      sectionTitle: section?.title || '-',
+      category,
+      link,
+      notes,
+      fileUrl,
+      fileName,
+      fileId,
+      uploadedBy: currentUser.uid,
+      uploadedByEmail: currentUser.email || '',
+      role: currentProfile?.role || '',
+      source: file ? 'google_drive' : 'link_only',
+      createdAt: serverTimestamp(),
+      createdAtText: new Date().toLocaleString('ar-SA')
+    });
+    clearTeacherForm();
+    await loadTeacherReportsFromFirebase();
+    renderAll();
+    alert(file ? 'تم رفع الملف إلى Google Drive وحفظه في البوابة بنجاح' : 'تم حفظ الرابط في البوابة بنجاح');
+  }catch(err){
+    console.error(err);
+    alert('تعذر حفظ التقرير: ' + (err.message || err));
+  }
+}
+
+async function savePlanFileToFirebase(){
+  if(!canUpload()){ alert('ليس لديك صلاحية رفع ملفات الخطط.'); return; }
+  const title = document.getElementById('plan_title').value.trim();
+  const type = document.getElementById('plan_type').value.trim();
+  const notes = document.getElementById('plan_notes').value.trim();
+  const file = document.getElementById('plan_file').files[0];
+  if(!title || !type || !file){ alert('أدخل عنوان الملف ونوع الخطة واختر الملف.'); return; }
+  try{
+    const result = await uploadFileToDrive({
+      section: type,
+      file,
+      teacherName: currentProfile?.name || '',
+      note: [title, notes].filter(Boolean).join(' | ')
+    });
+    if(!result?.ok){
+      throw new Error(result?.error || 'تعذر رفع الملف إلى Google Drive');
+    }
+    await addDoc(collection(db, 'plans_files'), {
+      title,
+      type,
+      notes,
+      fileUrl: result.fileUrl || '',
+      fileId: result.fileId || '',
+      fileName: result.fileName || file.name || '',
+      uploadedBy: currentUser.uid,
+      uploadedByEmail: currentUser.email || '',
+      uploadedByName: currentProfile?.name || '',
+      createdAt: serverTimestamp(),
+      createdAtText: new Date().toLocaleString('ar-SA')
+    });
+    clearPlanForm();
+    await loadPlansFromFirebase();
+    renderAll();
+    alert('تم رفع ملف الخطة وحفظه في البوابة بنجاح');
+  }catch(err){
+    console.error(err);
+    alert('تعذر رفع ملف الخطة: ' + (err.message || err));
+  }
+}
+
+async function saveHtmlPageToFirebase(){
+  if(!canUpload()){ alert('ليس لديك صلاحية رفع ملفات HTML.'); return; }
+  const title = document.getElementById('h_title').value.trim();
+  let sectionId = document.getElementById('h_section').value;
+  const customSectionTitle = (document.getElementById('h_section_custom')?.value || '').trim();
+  const notes = document.getElementById('h_notes').value.trim();
+  const file = document.getElementById('h_file').files[0];
+  let section = getSectionLike(sectionId);
+
+  if(!title || (!sectionId && !customSectionTitle) || !file){ alert('أدخل عنوان الصفحة والقسم واختر ملف HTML.'); return; }
+  const extOk = /\.html?$/i.test(file.name) || (file.type || '').includes('html');
+  if(!extOk){ alert('اختر ملف HTML فقط.'); return; }
+  try{
+    section = await ensureSectionExists(sectionId, customSectionTitle, 'تمت إضافته من نموذج رفع HTML');
+    if(!section){ throw new Error('تعذر تحديد القسم'); }
+    sectionId = section.id;
+    const content = await file.text();
+    if(content.length > 850000){ alert('ملف HTML كبير جدًا للحفظ داخل الموقع. قلل الحجم أو قسمه.'); return; }
+    await addDoc(collection(db, 'html_pages'), {
+      title,
+      notes,
+      sectionId,
+      sectionTitle: section?.title || '-',
+      fileName: file.name,
+      content,
+      uploadedBy: currentUser.uid,
+      uploadedByEmail: currentUser.email || '',
+      role: currentProfile?.role || '',
+      createdAt: serverTimestamp(),
+      createdAtText: new Date().toLocaleString('ar-SA')
+    });
+    clearHtmlForm();
+    await loadHtmlPagesFromFirebase();
+    renderAll();
+    alert('تم حفظ ملف HTML داخل البوابة بنجاح');
+  }catch(err){
+    console.error(err);
+    alert('تعذر حفظ ملف HTML: ' + (err.message || err));
+  }
+}
+
+async function uploadFileToDrive({section, file, teacherName, note}){
+  const base64Data = await fileToBase64(file);
+  const formData = new FormData();
+  formData.append('section', section || '');
+  formData.append('fileName', file.name || 'ملف');
+  formData.append('mimeType', file.type || 'application/octet-stream');
+  formData.append('base64Data', base64Data);
+  formData.append('teacherName', teacherName || '');
+  formData.append('note', note || '');
+
+  const response = await fetch(APPS_SCRIPT_UPLOAD_URL, {
+    method:'POST',
+    body: formData
+  });
+
+  const text = await response.text();
+  let data;
+  try{
+    data = JSON.parse(text);
+  }catch(_){
+    throw new Error('استجابة الرفع غير مفهومة. تأكد من نشر Apps Script بصلاحية أي شخص.');
+  }
+  return data;
+}
+
+function fileToBase64(file){
+  return new Promise((resolve, reject)=>{
+    const reader = new FileReader();
+    reader.onload = ()=> resolve(reader.result);
+    reader.onerror = ()=> reject(new Error('تعذر قراءة الملف من الجهاز'));
+    reader.readAsDataURL(file);
+  });
+}
+
+async function addSectionToFirebase(){
+  if(!isAdmin()){ alert('هذه الوظيفة للمدير فقط.'); return; }
+  const editingId = document.getElementById('edit_section_select').value;
+  const title = document.getElementById('s_title').value.trim();
+  const description = document.getElementById('s_desc').value.trim();
+  const isActive = document.getElementById('s_active').value === 'true';
+  if(!title){ alert('اكتب اسم القسم أولًا.'); return; }
+  if(editingId){
+    await updateDoc(doc(db, 'sections', editingId), {
+      title,
+      description,
+      isActive,
+      updatedAt: serverTimestamp(),
+      updatedBy: currentUser.uid
+    });
+  }else{
+    await addDoc(collection(db, 'sections'), {
+      title,
+      description,
+      allowedRoles:['admin','teacher'],
+      viewRoles:['admin','teacher','viewer'],
+      isActive,
+      createdAt: serverTimestamp(),
+      createdBy: currentUser.uid
+    });
+  }
+  fillSectionEditor('');
+  await loadSectionsFromFirebase();
+  renderAll();
+  alert(editingId ? 'تم تعديل القسم بنجاح' : 'تمت إضافة القسم بنجاح');
+}
+</script>
+</body>
+</html>
